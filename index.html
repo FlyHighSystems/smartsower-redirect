@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartSower mudou de endereço</title>
+<meta name="robots" content="noindex">
+<script>
+  // leva para o mesmo caminho no endereço novo (links de leitura continuam funcionando)
+  var dest = 'https://smartsower.app' + location.pathname + location.search + location.hash;
+  // desliga o app antigo instalado neste endereço, para ele não abrir a versão guardada
+  (async function () {
+    try { if ('serviceWorker' in navigator) { var regs = await navigator.serviceWorker.getRegistrations(); for (var r of regs) await r.unregister(); } } catch (e) {}
+    try { if (window.caches) { var ks = await caches.keys(); for (var k of ks) await caches.delete(k); } } catch (e) {}
+    location.replace(dest);
+  })();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#5a0f86,#7719aa 55%,#9b3fd0);color:#fff;font-family:'Segoe UI',system-ui,sans-serif;text-align:center;padding:20px}a{color:#fff;font-weight:700}</style>
+</head><body>
+<div><h1 style="margin:0 0 10px">SmartSower mudou de endereço</h1>
+<p>Agora o app fica em <a id="go" href="https://smartsower.app">smartsower.app</a>. Redirecionando…</p>
+<p style="opacity:.8;font-size:14px">Se tiver instalado o app no endereço antigo, instale de novo pelo novo endereço. Seus cadernos voltam pela nuvem depois de entrar.</p></div>
+<script>document.getElementById('go').href = dest;</script>
+</body></html>
